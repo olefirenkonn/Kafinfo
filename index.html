@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Новорічна листівка кафедри інформатики</title>
-<meta name="claude:search" content="Інтерактивна новорічна листівка кафедри інформатики. На снігу стоять подарунки, по одному для кожного працівника, і один спільний; натискаєш, кришка злітає й відкривається побажання. Зимовий бірюзовий вечір, падає сніг. New Year greeting card app with gift boxes.">
+<meta name="claude:search" content="Інтерактивна новорічна листівка кафедри інформатики. На снігу стоять подарунки, по одному для кожного працівника, і один спільний; поруч ялинка з вогниками; натискаєш, кришка злітає й відкривається побажання. Зимовий бірюзовий вечір, падає сніг. New Year greeting card app with gift boxes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -38,11 +38,32 @@ header .count{font-weight:800;color:var(--light)}
 .tag{position:absolute;left:50%;top:69.5%;width:46%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--snow);color:var(--dark);display:grid;place-items:center;font-weight:800;font-size:clamp(16px,2vw,21px);box-shadow:0 0 0 3px #fff,0 3px 9px #0006}
 .tag img,.face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{display:grid;justify-items:center;gap:18px}
+.fir{width:min(250px,62vw);margin-bottom:-88px;pointer-events:none}
+.fir svg{display:block;width:100%;overflow:visible}
+.bulb{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.gifts{padding-top:34px}
+@media(min-width:760px){header{grid-template-columns:minmax(0,1fr) 300px;align-items:center;max-width:none;padding-inline:max(16px,calc((100% - 1060px)/2));padding-top:20px}.fir{width:300px}}
 </style>
 <header>
+  <div>
   <h1>З новим 2027 роком!</h1>
   <p>Сніг ще не встиг замести подарунки. Знайдіть свій і зніміть кришку: усередині побажання.</p>
   <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div class="fir" aria-hidden="true"><svg viewBox="0 0 300 350">
+    <ellipse cx="150" cy="342" rx="92" ry="9" fill="#c9dfe3"/>
+    <rect x="134" y="290" width="32" height="52" rx="3" fill="#7a4a2c"/>
+    <g stroke="#f7fbfb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 170 288 292Q262 312 238 298 216 318 194 302 172 320 150 304 128 320 106 302 84 318 62 298 38 312 12 292Z" fill="#1c7a4a"/>
+    <path d="M150 104 258 222Q236 240 214 226 194 244 172 230 150 246 128 230 106 244 86 226 64 240 42 222Z" fill="#26925a"/>
+    <path d="M150 34 224 150Q204 168 184 154 168 172 150 158 132 172 116 154 96 168 76 150Z" fill="#33ab6b"/></g>
+    <g fill="none" stroke="#0b4a35" stroke-width="2" id="wires"><path d="M121 84Q150 110 186 94"/><path d="M92 130Q150 166 212 136"/><path d="M90 178Q150 208 214 182"/><path d="M58 210Q150 250 246 214"/><path d="M72 246Q150 280 232 250"/><path d="M26 284Q150 316 276 286"/></g>
+    <g id="bulbs"></g>
+    <circle cx="150" cy="32" r="36" fill="#ffe3a3" opacity=".28"/>
+    <path d="M150 4 158 23 179 25 163 38 168 58 150 47 132 58 137 38 121 25 142 23Z" fill="#ffd56b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg></div>
 </header>
 <main class="yard">
   <svg class="drift" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q150-6 330 16T680 14 960 18 1200 10V46H0Z" fill="#f7fbfb"/></svg>
@@ -137,6 +158,14 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=
 card.onclick=e=>{if(e.target===card)card.close()};
 card.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 count();
+// вогники на гірляндах ялинки
+const hues=['#ffd23f','#ff5a5f','#6fd3ff','#ff9ed2','#fff3c4'];let k=0,lights='';
+$('wires').querySelectorAll('path').forEach(w=>{
+  const len=w.getTotalLength(),m=Math.round(len/26);
+  for(let i=0;i<=m;i++){const q=w.getPointAtLength(len*i/m),c=hues[k%5];
+    lights+=`<g class="bulb" style="animation-delay:${-(k*.73%3.2).toFixed(2)}s"><circle cx="${q.x}" cy="${q.y+4}" r="11" fill="${c}" opacity=".35"/><circle cx="${q.x}" cy="${q.y+4}" r="5" fill="${c}"/></g>`;k++}
+});
+$('bulbs').innerHTML=lights;
 // сніг
 if(!calm){
   const cv=$('snow'),g=cv.getContext('2d');let W,H;
